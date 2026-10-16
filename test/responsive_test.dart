@@ -1,4 +1,4 @@
-import 'package:civicconnect_ai/core/widgets/civic_navigation.dart';
+import 'package:civicconnect_ai/views/shared_widgets/civic_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';

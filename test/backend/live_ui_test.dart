@@ -1,5 +1,5 @@
-import 'package:civicconnect_ai/core/models/app_role.dart';
-import 'package:civicconnect_ai/features/auth/domain/auth_repository.dart';
+import 'package:civicconnect_ai/models/app_role.dart';
+import 'package:civicconnect_ai/models/user_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

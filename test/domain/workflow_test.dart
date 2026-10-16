@@ -1,13 +1,13 @@
 import 'package:civicconnect_ai/core/config/app_config.dart';
 import 'package:civicconnect_ai/core/di/app_dependencies.dart';
-import 'package:civicconnect_ai/core/models/app_role.dart';
-import 'package:civicconnect_ai/core/models/media_attachment.dart';
-import 'package:civicconnect_ai/core/models/workflow_exception.dart';
-import 'package:civicconnect_ai/features/complaints/domain/complaint.dart';
-import 'package:civicconnect_ai/features/complaints/domain/complaint_workflow.dart';
-import 'package:civicconnect_ai/features/complaints/domain/services/complaint_service.dart';
-import 'package:civicconnect_ai/features/jobs/domain/contractor.dart';
-import 'package:civicconnect_ai/features/jobs/domain/work_job.dart';
+import 'package:civicconnect_ai/models/app_role.dart';
+import 'package:civicconnect_ai/models/media_attachment.dart';
+import 'package:civicconnect_ai/models/workflow_exception.dart';
+import 'package:civicconnect_ai/models/complaint.dart';
+import 'package:civicconnect_ai/models/complaint_workflow.dart';
+import 'package:civicconnect_ai/repositories/complaint_service.dart';
+import 'package:civicconnect_ai/models/contractor.dart';
+import 'package:civicconnect_ai/models/work_job.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
