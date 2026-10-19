@@ -79,6 +79,89 @@ through a Cubit (none of them call Supabase directly):
 New code must follow the dependency rule; move these behind a Cubit method
 when those screens are next touched.
 
+## Target architecture: cloud distributed system (planned)
+
+Status: **planned — no backend code exists yet.** Today the app talks to
+Supabase directly from `lib/repositories/supabase/`.
+
+```
+Flutter app ──HTTPS + Supabase JWT──▶ nginx ──▶ FastAPI REST API ──▶ Supabase Postgres
+     │                                              │  (RLS kept: per-request
+     │                                              │   JWT claims, never service_role
+     │                                              │   for user actions)
+     │                                              └──enqueue──▶ Redis ──▶ worker
+     │                                                                (ThreadPoolExecutor:
+     │                                                                 priority scoring,
+     │                                                                 duplicate detection,
+     │                                                                 notifications)
+     └──direct (stays on Supabase)──▶ Supabase Auth · Storage · Realtime
+```
+
+Docker Compose services: `api`, `worker`, `redis`, `nginx`, deployed on AWS
+EC2. Supabase stays the managed database, Auth, Storage and Realtime provider.
+
+### What stays on Supabase vs. moves behind the API
+
+- **Stays on Supabase (client SDK):** Auth (sign-in/up/out, password reset,
+  session + `onAuthStateChange`), Storage uploads and signed photo URLs
+  (`complaint-images`, `repair-evidence`; private buckets whose RLS uses
+  `auth.uid()`), Realtime change notifications (`LiveSync`).
+- **Moves behind the REST API:** every table read/write and every workflow RPC
+  (`review_complaint`, `review_duplicate`, `save_priority_rule`,
+  `assign_repair_job`, `inspect_repair`, `verify_contractor`, `start_repair`,
+  `add_repair_evidence`, `submit_repair`, plus the tender/bid functions).
+  The API forwards the caller's JWT so RLS and `auth.uid()` keep working.
+- **Background (worker):** re-scoring priority (age/support weights), duplicate
+  detection, and creating notifications. The existing DB triggers stay as the
+  synchronous baseline until the worker is proven.
+
+### Repository layout
+
+```
+lib/                 Flutter app (unchanged by the backend work)
+test/                Flutter tests
+backend/
+  api/               FastAPI, MVC
+    app/
+      main.py        app factory, routers, middleware
+      core/          settings, Supabase JWT verification, DB session, Redis client
+      models/        SQLAlchemy table models (existing tables, no migrations)
+      schemas/       Pydantic request/response DTOs
+      controllers/   FastAPI routers (HTTP only)
+      services/      business logic + job enqueueing
+    tests/
+    Dockerfile
+    requirements.txt
+  worker/            Redis consumer + ThreadPoolExecutor
+    worker/
+      main.py        queue loop, executor, graceful shutdown
+      tasks/         priority.py, duplicates.py, notifications.py
+      db.py
+    tests/
+    Dockerfile
+    requirements.txt
+  shared/            job payload definitions used by api and worker
+deploy/
+  docker-compose.yml
+  nginx/nginx.conf
+  .env.example       never commit real .env
+supabase/            SQL inspections and reviewed migrations (unchanged)
+```
+
+Nothing under `backend/` or `deploy/` is part of the Flutter build; keep
+Python/Docker files out of `lib/`, `test/`, `android/` and `web/`.
+
+### Rule for switching the app from Supabase to the API
+
+**Only `lib/repositories/` changes.** New implementations go in
+`lib/repositories/api/` (e.g. `ApiComplaintRepository`, `ApiComplaintService`,
+an `ApiClient` that attaches the Supabase JWT) and implement the *existing*
+interfaces, returning the *existing* models. Views, ViewModels, models,
+routes and UI stay untouched. The single exception is the one-time wiring:
+an API base URL in `core/config/` and choosing the API implementations in
+`core/di/app_dependencies.dart`. Supabase Auth, Storage and Realtime code in
+`repositories/supabase/` keeps being used.
+
 ## Commands
 
 ```powershell
