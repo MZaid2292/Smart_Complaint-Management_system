@@ -1,5 +1,5 @@
 name: civicconnect_ai
-description: CivicConnect AI - municipal complaints hackathon MVP starter.
+description: CivicConnect AI - smart municipal complaint management app.
 publish_to: none
 version: 0.1.0+1
 environment:
@@ -16,12 +16,12 @@ dependencies:
   http: ^1.6.0 # reverse geocoding (OSM Nominatim); already a transitive dep
   flutter_map: ^8.2.2
   latlong2: ^0.9.1
-  cached_network_image: ^3.4.1
+
   intl: ^0.20.2
   uuid: ^4.5.1
-  supabase_flutter: ^2.9.1 # Future integration; NOT initialized yet
-  flutter_svg: ^2.2.0
-  flutter_local_notifications: ^19.4.1 # Future notifications
+  supabase_flutter: ^2.9.1 
+
+
   # Add firebase_messaging only when FCM is configured.
 dev_dependencies:
   flutter_test:
