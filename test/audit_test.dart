@@ -1,4 +1,4 @@
-import 'package:civicconnect_ai/features/complaints/domain/complaint.dart';
+import 'package:civicconnect_ai/models/complaint.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';

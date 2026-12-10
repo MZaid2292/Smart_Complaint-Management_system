@@ -1,9 +1,9 @@
-import 'package:civicconnect_ai/core/models/app_role.dart';
+import 'package:civicconnect_ai/models/app_role.dart';
 import 'package:civicconnect_ai/core/router/app_router.dart';
-import 'package:civicconnect_ai/features/auth/data/local_session_repository.dart';
-import 'package:civicconnect_ai/features/auth/domain/auth_repository.dart';
-import 'package:civicconnect_ai/features/auth/presentation/cubit/session_cubit.dart';
-import 'package:civicconnect_ai/features/jobs/domain/contractor.dart';
+import 'package:civicconnect_ai/repositories/local/local_session_repository.dart';
+import 'package:civicconnect_ai/models/user_profile.dart';
+import 'package:civicconnect_ai/viewmodels/auth/session_cubit.dart';
+import 'package:civicconnect_ai/models/contractor.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

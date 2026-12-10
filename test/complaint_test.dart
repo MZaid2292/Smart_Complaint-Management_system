@@ -1,6 +1,6 @@
-import 'package:civicconnect_ai/core/data/demo_seed.dart';
+import 'package:civicconnect_ai/repositories/local/demo_seed.dart';
 import 'package:civicconnect_ai/core/utils/geo.dart';
-import 'package:civicconnect_ai/features/complaints/domain/complaint.dart';
+import 'package:civicconnect_ai/models/complaint.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

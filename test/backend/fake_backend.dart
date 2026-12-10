@@ -1,12 +1,13 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:civicconnect_ai/core/models/app_role.dart';
-import 'package:civicconnect_ai/core/models/workflow_exception.dart';
-import 'package:civicconnect_ai/core/supabase/db_gateway.dart';
-import 'package:civicconnect_ai/core/supabase/media_store.dart';
-import 'package:civicconnect_ai/features/auth/domain/auth_repository.dart';
-import 'package:civicconnect_ai/features/jobs/domain/contractor.dart';
+import 'package:civicconnect_ai/models/app_role.dart';
+import 'package:civicconnect_ai/models/workflow_exception.dart';
+import 'package:civicconnect_ai/repositories/supabase/db_gateway.dart';
+import 'package:civicconnect_ai/repositories/supabase/media_store.dart';
+import 'package:civicconnect_ai/models/user_profile.dart';
+import 'package:civicconnect_ai/repositories/auth_repository.dart';
+import 'package:civicconnect_ai/models/contractor.dart';
 import 'package:uuid/uuid.dart';
 
 const _uuid = Uuid();

@@ -1,14 +1,14 @@
-import 'package:civicconnect_ai/core/models/app_role.dart';
-import 'package:civicconnect_ai/core/models/media_attachment.dart';
-import 'package:civicconnect_ai/core/supabase/db_codec.dart';
-import 'package:civicconnect_ai/features/complaints/data/supabase_complaint_repository.dart';
-import 'package:civicconnect_ai/features/complaints/domain/complaint.dart';
-import 'package:civicconnect_ai/features/complaints/domain/complaint_workflow.dart';
-import 'package:civicconnect_ai/features/complaints/domain/services/priority_engine.dart';
-import 'package:civicconnect_ai/features/complaints/presentation/widgets/status_timeline.dart';
-import 'package:civicconnect_ai/features/jobs/data/supabase_job_repositories.dart';
-import 'package:civicconnect_ai/features/jobs/domain/contractor.dart';
-import 'package:civicconnect_ai/features/jobs/domain/work_job.dart';
+import 'package:civicconnect_ai/models/app_role.dart';
+import 'package:civicconnect_ai/models/media_attachment.dart';
+import 'package:civicconnect_ai/repositories/supabase/db_codec.dart';
+import 'package:civicconnect_ai/repositories/supabase/supabase_complaint_repository.dart';
+import 'package:civicconnect_ai/models/complaint.dart';
+import 'package:civicconnect_ai/models/complaint_workflow.dart';
+import 'package:civicconnect_ai/models/priority_engine.dart';
+import 'package:civicconnect_ai/views/shared_widgets/status_timeline.dart';
+import 'package:civicconnect_ai/repositories/supabase/supabase_job_repositories.dart';
+import 'package:civicconnect_ai/models/contractor.dart';
+import 'package:civicconnect_ai/models/work_job.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

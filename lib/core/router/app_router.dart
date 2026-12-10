@@ -3,19 +3,19 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/presentation/cubit/session_cubit.dart';
-import '../../features/auth/presentation/screens/demo_login_screen.dart';
-import '../../features/auth/presentation/screens/role_selection_screen.dart';
-import '../../features/auth/presentation/screens/welcome_screen.dart';
-import '../../features/admin/presentation/screens/inspection_screen.dart';
-import '../../features/citizen/presentation/screens/create_complaint_screen.dart';
-import '../../features/complaints/presentation/screens/complaint_detail_screen.dart';
-import '../../features/jobs/presentation/screens/job_detail_screen.dart';
-import '../../features/notifications/presentation/notifications_screen.dart';
-import '../../features/shell/presentation/role_home.dart';
-import '../../features/transparency/presentation/transparency_screen.dart';
-import '../models/app_role.dart';
-import '../widgets/civic_widgets.dart';
+import 'package:civicconnect_ai/viewmodels/auth/session_cubit.dart';
+import 'package:civicconnect_ai/views/auth/demo_login_screen.dart';
+import 'package:civicconnect_ai/views/auth/role_selection_screen.dart';
+import 'package:civicconnect_ai/views/auth/welcome_screen.dart';
+import 'package:civicconnect_ai/views/admin/inspection_screen.dart';
+import 'package:civicconnect_ai/views/citizen/create_complaint_screen.dart';
+import 'package:civicconnect_ai/views/shared/complaint_detail_screen.dart';
+import 'package:civicconnect_ai/views/shared/job_detail_screen.dart';
+import 'package:civicconnect_ai/views/shared/notifications_screen.dart';
+import 'package:civicconnect_ai/views/shared/role_home.dart';
+import 'package:civicconnect_ai/views/shared/transparency_screen.dart';
+import 'package:civicconnect_ai/models/app_role.dart';
+import 'package:civicconnect_ai/views/shared_widgets/civic_widgets.dart';
 
 class Routes {
   const Routes._();

@@ -1,12 +1,12 @@
 import 'dart:ui';
 
-import 'package:civicconnect_ai/app/app.dart';
+import 'package:civicconnect_ai/core/app.dart';
 import 'package:civicconnect_ai/core/config/app_config.dart';
 import 'package:civicconnect_ai/core/di/app_dependencies.dart';
-import 'package:civicconnect_ai/core/services/location_service.dart';
-import 'package:civicconnect_ai/core/services/reverse_geocoder.dart';
-import 'package:civicconnect_ai/features/auth/domain/auth_repository.dart';
-import 'package:civicconnect_ai/features/auth/presentation/cubit/session_cubit.dart';
+import 'package:civicconnect_ai/repositories/device/location_service.dart';
+import 'package:civicconnect_ai/repositories/device/reverse_geocoder.dart';
+import 'package:civicconnect_ai/repositories/auth_repository.dart';
+import 'package:civicconnect_ai/viewmodels/auth/session_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';

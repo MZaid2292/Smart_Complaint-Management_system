@@ -1,9 +1,9 @@
 import 'package:civicconnect_ai/core/utils/geo.dart';
 import 'package:civicconnect_ai/core/utils/text_similarity.dart';
-import 'package:civicconnect_ai/features/complaints/domain/complaint.dart';
-import 'package:civicconnect_ai/features/complaints/domain/services/category_classifier.dart';
-import 'package:civicconnect_ai/features/complaints/domain/services/duplicate_detector.dart';
-import 'package:civicconnect_ai/features/complaints/domain/services/priority_engine.dart';
+import 'package:civicconnect_ai/models/complaint.dart';
+import 'package:civicconnect_ai/models/category_classifier.dart';
+import 'package:civicconnect_ai/models/duplicate_detector.dart';
+import 'package:civicconnect_ai/models/priority_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Complaint _complaint(

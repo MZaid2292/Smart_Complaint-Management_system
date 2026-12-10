@@ -1,4 +1,4 @@
-import '../utils/geo.dart';
+import 'package:civicconnect_ai/core/utils/geo.dart';
 
 class AppConfig {
   const AppConfig({

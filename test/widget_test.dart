@@ -1,7 +1,7 @@
-import 'package:civicconnect_ai/core/models/app_role.dart';
-import 'package:civicconnect_ai/core/services/media_picker_service.dart';
-import 'package:civicconnect_ai/core/widgets/media_widgets.dart';
-import 'package:civicconnect_ai/features/complaints/domain/complaint.dart';
+import 'package:civicconnect_ai/models/app_role.dart';
+import 'package:civicconnect_ai/repositories/device/media_picker_service.dart';
+import 'package:civicconnect_ai/views/shared_widgets/media_widgets.dart';
+import 'package:civicconnect_ai/models/complaint.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

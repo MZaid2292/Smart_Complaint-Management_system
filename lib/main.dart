@@ -5,12 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'app/app.dart';
-import 'core/config/supabase_config.dart';
-import 'core/di/app_dependencies.dart';
-import 'core/theme/app_theme.dart';
-import 'core/widgets/civic_widgets.dart';
-import 'features/auth/presentation/cubit/session_cubit.dart';
+import 'package:civicconnect_ai/core/app.dart';
+import 'package:civicconnect_ai/core/config/supabase_config.dart';
+import 'package:civicconnect_ai/core/di/app_dependencies.dart';
+import 'package:civicconnect_ai/core/theme/app_theme.dart';
+import 'package:civicconnect_ai/views/shared_widgets/civic_widgets.dart';
+import 'package:civicconnect_ai/viewmodels/auth/session_cubit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

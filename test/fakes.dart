@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:civicconnect_ai/core/services/location_service.dart';
-import 'package:civicconnect_ai/core/services/media_picker_service.dart';
-import 'package:civicconnect_ai/core/services/reverse_geocoder.dart';
+import 'package:civicconnect_ai/repositories/device/location_service.dart';
+import 'package:civicconnect_ai/repositories/device/media_picker_service.dart';
+import 'package:civicconnect_ai/repositories/device/reverse_geocoder.dart';
 import 'package:civicconnect_ai/core/utils/geo.dart';
 
 class FakeLocationService implements LocationService {
